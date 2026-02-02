@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guardian AI | Call Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="alert.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>GUARDIAN AI</h1>
+        <p style="color: var(--text-muted);">Real-time Fraud Detection System</p>
+    </header>
+
+    <main>
+        <!-- Detection Card -->
+        <div class="card full-width">
+            <div class="controls">
+                <button id="startBtn">Start Monitoring</button>
+                <button id="stopBtn" disabled>Stop</button>
+                <button id="dwnBtn" disabled style="background: var(--warning);">Download Report</button>
+            </div>
+
+            <div class="top-dashboard"
+                style="display:flex; width:100%; justify-content: space-around; align-items: flex-start; gap: 20px; flex-wrap: wrap;">
+                <!-- Gauge Section -->
+                <div style="flex: 1; min-width: 300px; display: flex; flex-direction: column; align-items: center;">
+                    <div class="gauge-container">
+                        <div class="gauge-body"></div>
+                        <div class="gauge-fill" id="gaugeFill"></div>
+                        <div class="gauge-cover">
+                            <div id="scoreValue">0%</div>
+                            <div id="scoreLabel">Fraud Risk</div>
+                        </div>
+                    </div>
+                    <div id="statusObj" style="color: var(--success);">SAFE</div>
+                    <div id="reasonText"
+                        style="color: var(--text-muted); margin-top: 10px; font-size: 0.9rem; max-width: 300px; text-align: center;">
+                        Waiting for audio...</div>
+                </div>
+
+                <!-- Analysis Graph -->
+                <div style="flex: 1; min-width: 300px; height: 250px;">
+                    <canvas id="stressChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Deepfake Detection Card -->
+        <div class="card full-width">
+            <h3 style="margin-top: 0; color: var(--primary);">Voice Authenticity Checker (Multi-Language)</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px;">
+                Determines if a voice is <strong>Human</strong> or <strong>AI-Generated</strong> (Tamil, English, Hindi,
+                Malayalam, Telugu).
+            </p>
+            <div class="controls" style="justify-content: center; gap: 20px;">
+                <input type="file" id="deepfakeUpload" accept="audio/mpeg"
+                    style="background: var(--border); padding: 8px; border-radius: 4px;">
+                <button id="detectDeepfakeBtn" style="background: var(--success);">Analyze Authenticity</button>
+            </div>
+            <div id="dfLoading" style="display:none; color: var(--primary); margin-top: 15px;">🔍 Deep-Scanning Audio
+                Fingerprints...</div>
+            <div id="deepfakeResult" style="margin-top: 20px; width: 100%; display: none;">
+                <div
+                    style="display: flex; justify-content: space-around; align-items: center; border-top: 1px solid var(--border); padding-top: 20px;">
+                    <div style="text-align: center;">
+                        <div id="dfClassification" style="font-size: 1.8rem; font-weight: 800;">HUMAN</div>
+                        <div id="dfConfidence" style="font-size: 0.9rem; color: var(--text-muted);">Confidence: 0%</div>
+                    </div>
+                    <div style="flex: 1; max-width: 500px; padding-left: 30px;">
+                        <div id="dfLang" style="font-weight: bold; color: var(--primary); margin-bottom: 5px;">Language:
+                            Detect...</div>
+                        <div id="dfExplanation" style="font-style: italic; font-size: 0.95rem;">-</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Visualizer Card -->
+        <div class="card full-width">
+            <h3 style="margin-top: 0;">Audio Stream</h3>
+            <canvas id="visualizer"></canvas>
+        </div>
+
+        <!-- Transcript Card -->
+        <div class="card">
+            <h3>Live Transcript</h3>
+            <div id="transcriptLog" class="log-container">
+                <em style="color: var(--text-muted);">Waiting for audio...</em>
+            </div>
+        </div>
+
+        <!-- System Log Card -->
+        <div class="card">
+            <h3>System Log</h3>
+            <div id="systemLog" class="log-container"></div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

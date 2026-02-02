@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+.venv/
+env/
+venv/
+ENV/
+*.mp3
+*.wav
+*.webm
+df_temp_*
+stream_*
+read_stream_*
+temp.wav
+node_modules/
+.DS_Store
